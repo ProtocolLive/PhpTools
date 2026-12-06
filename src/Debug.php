@@ -1,12 +1,7 @@
 <?php
 //Protocol Corporation Ltda.
 //https://github.com/ProtocolLive/PhpTools
-//2026.09.21.01
-
-/*
- * Notes:
- * - error_log always dumps the log in screen in Windows terminal
- */
+//2026.12.06.00
 
 function Handler(
   mixed ...$Args
@@ -15,22 +10,20 @@ function Handler(
   ob_start();
   echo date('Y-m-d H:i:s') . ' ' . microtime(true) . PHP_EOL;
   $type = func_get_arg(0);
-  if(is_int($type)):
+  if($type instanceof Exception):
+    echo 'Exception: ' . $type->getMessage() . PHP_EOL .
+    $type->getFile() . ' (' . $type->getLine() . ')' . PHP_EOL;
+    vd($type);
+  else:
     echo 'Error #' . $type . ' - ' . func_get_arg(1) . PHP_EOL .
       func_get_arg(2) . ' (' . func_get_arg(3) . ')' . PHP_EOL;
-    debug_print_backtrace();
-  else:
-    echo 'Exception: ' . $type->getMessage() . PHP_EOL .
-      $type->getFile() . ' (' . $type->getLine() . ')' . PHP_EOL;
-    var_dump($type);
+    $temp = debug_backtrace();
+    unset($temp[0]);
+    vd($temp);
   endif;
   $log = ob_get_contents();
   ob_end_clean();
   error_log($log);
-  if(PHP_SAPI === 'cli'
-  and PHP_OS === 'Linux'):
-    echo $log;
-  endif;
   if(ini_get('display_errors')):
     if(ini_get('html_errors')
     and PHP_SAPI !== 'cli'):
