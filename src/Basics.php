@@ -2,7 +2,7 @@
 /**
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/PhpTools
- * @version 2026.11.25.00
+ * @version 2026.12.11.00
  * @php-min-ver 8.2
  */
 
@@ -50,17 +50,18 @@ function BlankNull(
 function Csrf(
   bool $Check = false,
   bool $Form = false,
-  bool $Get = false
+  bool $Get = false,
+  int $Id = 0
 ):string|false{
   if($Form):
-    $_SESSION['Csrf'] = sha1(uniqid());
-    return '<input type="hidden" name="csrf" value="' . $_SESSION['Csrf'] . '">';
+    $_SESSION['Csrf' . $Id] = sha1(uniqid());
+    return '<input type="hidden" name="csrf" value="' . $_SESSION['Csrf' . $Id] . '">';
   endif;
   if($Get):
-    return $_SESSION['Csrf'] = sha1(uniqid());
+    return $_SESSION['Csrf' . $Id] = sha1(uniqid());
   endif;
   if($Check):
-    if(isset($_SESSION['Csrf']) === false):
+    if(isset($_SESSION['Csrf' . $Id]) === false):
       error_log('CSRF token not created');
       return false;
     endif;
@@ -76,10 +77,10 @@ function Csrf(
         return false;
       endif;
     endif;
-    $session = $_SESSION['Csrf'];
-    unset($_SESSION['Csrf']);
-    unset($_POST['csrf']);
-    unset($_GET['csrf']);
+    $session = $_SESSION['Csrf' . $Id];
+    unset($_SESSION['Csrf' . $Id]);
+    unset($_POST['csrf' . $Id]);
+    unset($_GET['csrf' . $Id]);
     return $session === $temp;
   endif;
   return false;
