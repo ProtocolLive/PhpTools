@@ -1,7 +1,7 @@
 <?php
 //Protocol Corporation Ltda.
 //https://github.com/ProtocolLive/PhpTools
-//2026.08.28.02
+//2026.12.18.00
 
 /**
  * Date and strtotime union
@@ -185,6 +185,15 @@ function MkDir2(
     return false;
   endif;
   return mkdir($Directory, $Permissions, $Recursive);
+}
+
+/**
+ * No timezone involved. Dont work with maths
+ */
+function Str2Time(
+  string $DateTime
+):int|bool{
+  return strtotime('1970-01-01' . $DateTime . ' UTC', 0);
 }
 
 /**
