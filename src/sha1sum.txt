@@ -3,7 +3,7 @@ f38d442e10a2e6eba78045302afc02793a684b38  Basics.php
 84f45288ffd92ab3af28a1fa65eb5907ac14d741  Cripto.php
 b68ad51f32702f2855055629099fb81f6b8d3447  CronTool.php
 ffd26c04a5e6556cc76ccd79f2498d14947c7416  Crud.php
-c89ed80059176bf7ec5212e389c67e5429839508  Debug.php
+3559b73c053d19b6f79f142ef4063e13142a1760  Debug.php
 eb9a7de407213b6c754bdac111f97062c3bce67e  Enum\ConsoleColorBg.php
 4ff1624fdb084bf313f6353ec801c7030cc7c1cf  Enum\ConsoleColorText.php
 a9cfc52fa16ea367986be42291af9c2c9959b082  Enum\DateType.php
@@ -19,4 +19,4 @@ cf138b6bc6709e2d93e0d25746288d1d70f4815d  Enum\FopenMode.php
 c7f3e25de2490ee50bd52a3b1f27b4d4844a7356  Enum\SessionStatusEnum.php
 10c4196aa10e19cfdde91f3ef4406a125f8f92e7  Enum\Weekday.php
 87bd54d707a668c72e2f66973b7549be920d832b  Telegram.php
-95f34e6bbb5bea751bf7fa60ec5b52b590277637  Upgrades.php
+e476880d5c4ceffc283053a3ec93173b01897acf  Upgrades.php
