@@ -1,7 +1,7 @@
 <?php
 //Protocol Corporation Ltda.
 //https://github.com/ProtocolLive/PhpTools
-//2026.12.06.00
+//2026.12.19.00
 
 function Handler(
   mixed ...$Args
@@ -10,7 +10,7 @@ function Handler(
   ob_start();
   echo date('Y-m-d H:i:s') . ' ' . microtime(true) . PHP_EOL;
   $type = func_get_arg(0);
-  if($type instanceof Exception):
+  if($type instanceof Throwable):
     echo 'Exception: ' . $type->getMessage() . PHP_EOL .
     $type->getFile() . ' (' . $type->getLine() . ')' . PHP_EOL;
     vd($type);
